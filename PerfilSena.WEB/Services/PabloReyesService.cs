@@ -3,38 +3,38 @@ using PerfilSena.WEB.Models;
 
 namespace PerfilSena.WEB.Services
 {
-    public class PabloReyesService : IPabloReyesService
+    public class JuancitoService : IJuancitoService
     {
         private readonly HttpClient _http;
-        private const string BaseUrl = "api/pabloreyes";  // URL relativa
+        private const string BaseUrl = "api/Juancito";  // URL relativa
 
-        public PabloReyesService(HttpClient http)
+        public JuancitoService(HttpClient http)
         {
             _http = http;
         }
 
-        public async Task<List<Pabloreyes>> ObtenerTodosAsync()
+        public async Task<List<juancito>> ObtenerTodosAsync()
         {
             try
             {
                 var url = BaseUrl;
                 Console.WriteLine($"📡 GET {_http.BaseAddress}{url}");
-                var result = await _http.GetFromJsonAsync<List<Pabloreyes>>(url);
+                var result = await _http.GetFromJsonAsync<List<juancito>>(url);
                 Console.WriteLine($"✅ Perfiles obtenidos: {result?.Count ?? 0}");
-                return result ?? new List<Pabloreyes>();
+                return result ?? new List<juancito>();
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"❌ Error al obtener perfiles: {ex.Message}");
-                return new List<Pabloreyes>();
+                return new List<juancito>();
             }
         }
 
-        public async Task<Pabloreyes?> ObtenerPorIdAsync(int id)
+        public async Task<juancito?> ObtenerPorIdAsync(int id)
         {
             try
             {
-                return await _http.GetFromJsonAsync<Pabloreyes>($"{BaseUrl}/{id}");
+                return await _http.GetFromJsonAsync<juancito>($"{BaseUrl}/{id}");
             }
             catch (Exception ex)
             {
@@ -43,14 +43,14 @@ namespace PerfilSena.WEB.Services
             }
         }
 
-        public async Task<Pabloreyes?> CrearAsync(Pabloreyes pabloreyes, byte[]? imagenBytes, string? imagenNombre)
+        public async Task<juancito?> CrearAsync(juancito Juancito, byte[]? imagenBytes, string? imagenNombre)
         {
             try
             {
                 using var content = new MultipartFormDataContent();
-                content.Add(new StringContent(pabloreyes.Nombre), "nombre");
-                content.Add(new StringContent(pabloreyes.Telefono), "telefono");
-                content.Add(new StringContent(pabloreyes.Direccion), "direccion");
+                content.Add(new StringContent(Juancito.Nombre), "nombre");
+                content.Add(new StringContent(Juancito.Telefono), "telefono");
+                content.Add(new StringContent(Juancito.Direccion), "direccion");
 
                 if (imagenBytes != null && imagenNombre != null)
                 {
@@ -63,7 +63,7 @@ namespace PerfilSena.WEB.Services
                 if (response.IsSuccessStatusCode)
                 {
                     Console.WriteLine("✅ Perfil creado exitosamente");
-                    return await response.Content.ReadFromJsonAsync<Pabloreyes>();
+                    return await response.Content.ReadFromJsonAsync<juancito>();
                 }
                 else
                 {

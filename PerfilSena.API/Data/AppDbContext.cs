@@ -7,7 +7,7 @@ namespace PerfilSena.API.Data
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-        public DbSet<PabloReyes> PabloReyes { get; set; }
+        public DbSet<Juancito> Juancito { get; set; }
         public DbSet<Comentario> Comentarios { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -16,23 +16,23 @@ namespace PerfilSena.API.Data
 
             // Configurar relación de Comentario 
             modelBuilder.Entity<Comentario>()
-                .HasOne(c => c.PabloReyesEmisor)
+                .HasOne(c => c.JuancitoEmisor)
                 .WithMany(p => p.ComentariosEnviados)
-                .HasForeignKey(c => c.PabloReyesEmisorId)
+                .HasForeignKey(c => c.JuancitoEmisorId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Configurar relación de Comentario 
             modelBuilder.Entity<Comentario>()
-                .HasOne(c => c.PabloReyesReceptor)
+                .HasOne(c => c.JuancitoReceptor)
                 .WithMany(p => p.ComentariosRecibidos)
-                .HasForeignKey(c => c.PabloReyesReceptorId)
+                .HasForeignKey(c => c.JuancitoReceptorId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Índices para mejorar rendimiento
             modelBuilder.Entity<Comentario>()
-                .HasIndex(c => new { c.PabloReyesEmisorId, c.PabloReyesReceptorId });
+                .HasIndex(c => new { c.JuancitoEmisorId, c.JuancitoReceptorId });
 
-            modelBuilder.Entity<PabloReyes>()
+            modelBuilder.Entity<Juancito>()
                 .HasIndex(p => p.Nombre);
         }
     }

@@ -17,13 +17,13 @@ namespace PerfilSena.API.Controllers
             _logger = logger;
         }
 
-        [HttpGet("conversacion/{pabloReyesId1}/{pabloReyesId2}")]
-        public async Task<ActionResult<List<Comentario>>> GetConversacion(int pabloReyesId1, int pabloReyesId2)
+        [HttpGet("conversacion/{JuancitoId1}/{JuancitoId2}")]
+        public async Task<ActionResult<List<Comentario>>> GetConversacion(int JuancitoId1, int JuancitoId2)
         {
             try
             {
-                _logger.LogInformation("📩 Obteniendo conversación entre {Id1} y {Id2}", pabloReyesId1, pabloReyesId2);
-                var comentarios = await _service.ObtenerConversacionAsync(pabloReyesId1, pabloReyesId2);
+                _logger.LogInformation("📩 Obteniendo conversación entre {Id1} y {Id2}", JuancitoId1, JuancitoId2);
+                var comentarios = await _service.ObtenerConversacionAsync(JuancitoId1, JuancitoId2);
                 _logger.LogInformation("✅ {Count} comentarios encontrados", comentarios.Count);
                 return Ok(comentarios);
             }
@@ -34,12 +34,12 @@ namespace PerfilSena.API.Controllers
             }
         }
 
-        [HttpGet("pabloreyes/{pabloReyesId}")]
-        public async Task<ActionResult<List<Comentario>>> GetByPabloReyes(int pabloReyesId)
+        [HttpGet("Juancito/{JuancitoId}")]
+        public async Task<ActionResult<List<Comentario>>> GetByJuancito(int JuancitoId)
         {
             try
             {
-                var comentarios = await _service.ObtenerPorPabloReyesAsync(pabloReyesId);
+                var comentarios = await _service.ObtenerPorJuancitoAsync(JuancitoId);
                 return Ok(comentarios);
             }
             catch (Exception ex)
@@ -54,7 +54,7 @@ namespace PerfilSena.API.Controllers
         {
             try
             {
-                _logger.LogInformation("📨 Recibiendo comentario de {EmisorId} a {ReceptorId}", dto.PabloReyesEmisorId, dto.PabloReyesReceptorId);
+                _logger.LogInformation("📨 Recibiendo comentario de {EmisorId} a {ReceptorId}", dto.JuancitoEmisorId, dto.JuancitoReceptorId);
 
                 if (string.IsNullOrWhiteSpace(dto.Contenido))
                 {
@@ -62,7 +62,7 @@ namespace PerfilSena.API.Controllers
                     return BadRequest(new { error = "El contenido del comentario es requerido" });
                 }
 
-                if (dto.PabloReyesEmisorId == dto.PabloReyesReceptorId)
+                if (dto.JuancitoEmisorId == dto.JuancitoReceptorId)
                 {
                     _logger.LogWarning("⚠️ Intento de enviarse mensaje a sí mismo");
                     return BadRequest(new { error = "No puedes enviarte comentarios a ti mismo" });
@@ -71,14 +71,14 @@ namespace PerfilSena.API.Controllers
                 var comentario = new Comentario
                 {
                     Contenido = dto.Contenido,
-                    PabloReyesEmisorId = dto.PabloReyesEmisorId,
-                    PabloReyesReceptorId = dto.PabloReyesReceptorId
+                    JuancitoEmisorId = dto.JuancitoEmisorId,
+                    JuancitoReceptorId = dto.JuancitoReceptorId
                 };
 
                 var created = await _service.CrearAsync(comentario);
                 _logger.LogInformation("✅ Comentario creado con ID: {Id}", created.Id);
 
-                return CreatedAtAction(nameof(GetByPabloReyes), new { pabloReyesId = created.PabloReyesEmisorId }, created);
+                return CreatedAtAction(nameof(GetByJuancito), new { JuancitoId = created.JuancitoEmisorId }, created);
             }
             catch (Exception ex)
             {
@@ -92,7 +92,7 @@ namespace PerfilSena.API.Controllers
     public class ComentarioDto
     {
         public string Contenido { get; set; } = string.Empty;
-        public int PabloReyesEmisorId { get; set; }
-        public int PabloReyesReceptorId { get; set; }
+        public int JuancitoEmisorId { get; set; }
+        public int JuancitoReceptorId { get; set; }
     }
 }

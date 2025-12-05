@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace PerfilSena.API.Migrations
 {
     /// <inheritdoc />
-    public partial class PrimeraMigracion : Migration
+    public partial class primera : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "PabloReyes",
+                name: "Juancito",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -25,7 +25,7 @@ namespace PerfilSena.API.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PabloReyes", x => x.Id);
+                    table.PrimaryKey("PK_Juancito", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -36,39 +36,39 @@ namespace PerfilSena.API.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Contenido = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                     Fecha = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    PabloReyesEmisorId = table.Column<int>(type: "int", nullable: false),
-                    PabloReyesReceptorId = table.Column<int>(type: "int", nullable: false)
+                    JuancitoEmisorId = table.Column<int>(type: "int", nullable: false),
+                    JuancitoReceptorId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Comentarios", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Comentarios_PabloReyes_PabloReyesEmisorId",
-                        column: x => x.PabloReyesEmisorId,
-                        principalTable: "PabloReyes",
+                        name: "FK_Comentarios_Juancito_JuancitoEmisorId",
+                        column: x => x.JuancitoEmisorId,
+                        principalTable: "Juancito",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Comentarios_PabloReyes_PabloReyesReceptorId",
-                        column: x => x.PabloReyesReceptorId,
-                        principalTable: "PabloReyes",
+                        name: "FK_Comentarios_Juancito_JuancitoReceptorId",
+                        column: x => x.JuancitoReceptorId,
+                        principalTable: "Juancito",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Comentarios_PabloReyesEmisorId_PabloReyesReceptorId",
+                name: "IX_Comentarios_JuancitoEmisorId_JuancitoReceptorId",
                 table: "Comentarios",
-                columns: new[] { "PabloReyesEmisorId", "PabloReyesReceptorId" });
+                columns: new[] { "JuancitoEmisorId", "JuancitoReceptorId" });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Comentarios_PabloReyesReceptorId",
+                name: "IX_Comentarios_JuancitoReceptorId",
                 table: "Comentarios",
-                column: "PabloReyesReceptorId");
+                column: "JuancitoReceptorId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PabloReyes_Nombre",
-                table: "PabloReyes",
+                name: "IX_Juancito_Nombre",
+                table: "Juancito",
                 column: "Nombre");
         }
 
@@ -79,7 +79,7 @@ namespace PerfilSena.API.Migrations
                 name: "Comentarios");
 
             migrationBuilder.DropTable(
-                name: "PabloReyes");
+                name: "Juancito");
         }
     }
 }

@@ -2,11 +2,11 @@
 
 namespace PerfilSena.WEB.Services
 {
-    public interface IPabloReyesService
+    public interface IJuancitoService
     {
-        Task<List<Pabloreyes>> ObtenerTodosAsync();
-        Task<Pabloreyes?> ObtenerPorIdAsync(int id);
-        Task<Pabloreyes?> CrearAsync(Pabloreyes pabloreyes, byte[]? imagenBytes, string? imagenNombre);
+        Task<List<juancito>> ObtenerTodosAsync();
+        Task<juancito?> ObtenerPorIdAsync(int id);
+        Task<juancito?> CrearAsync(juancito Juancito, byte[]? imagenBytes, string? imagenNombre);
         Task<bool> EliminarAsync(int id);
     }
 }

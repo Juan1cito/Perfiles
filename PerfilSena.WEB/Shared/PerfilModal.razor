@@ -1,4 +1,4 @@
-﻿@inject IPabloReyesService PabloReyesService
+﻿@inject IJuancitoService JuancitoService
 
 <div class="modal @(IsVisible ? "show" : "")" @onclick="Cerrar">
     <div class="modal-content" @onclick:stopPropagation>
@@ -137,14 +137,14 @@
 
         try
         {
-            var pabloreyes = new Pabloreyes
+            var Juancito = new juancito
             {
                 Nombre = nombre.Trim(),
                 Telefono = telefono.Trim(),
                 Direccion = direccion.Trim()
             };
 
-            var resultado = await PabloReyesService.CrearAsync(pabloreyes, imagenBytes, imagenNombre);
+            var resultado = await JuancitoService.CrearAsync(Juancito, imagenBytes, imagenNombre);
 
             if (resultado != null)
             {

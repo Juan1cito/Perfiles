@@ -6,20 +6,20 @@ namespace PerfilSena.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PabloReyesController : ControllerBase
+    public class JuancitoController : ControllerBase
     {
-        private readonly IPabloReyesService _service;
-        private readonly ILogger<PabloReyesController> _logger;
+        private readonly IJuancitoService _service;
+        private readonly ILogger<JuancitoController> _logger;
 
-        public PabloReyesController(IPabloReyesService service, ILogger<PabloReyesController> logger)
+        public JuancitoController(IJuancitoService service, ILogger<JuancitoController> logger)
         {
             _service = service;
             _logger = logger;
         }
 
-        // GET: api/pabloreyes
+        // GET: api/Juancito
         [HttpGet]
-        public async Task<ActionResult<List<PabloReyes>>> GetAll()
+        public async Task<ActionResult<List<Juancito>>> GetAll()
         {
             try
             {
@@ -33,17 +33,17 @@ namespace PerfilSena.API.Controllers
             }
         }
 
-        // GET: api/pabloreyes/5
+        // GET: api/Juancito/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<PabloReyes>> GetById(int id)
+        public async Task<ActionResult<Juancito>> GetById(int id)
         {
             try
             {
-                var pabloReyes = await _service.ObtenerPorIdAsync(id);
-                if (pabloReyes == null)
-                    return NotFound($"PabloReyes con ID {id} no encontrado");
+                var Juancito = await _service.ObtenerPorIdAsync(id);
+                if (Juancito == null)
+                    return NotFound($"Juancito con ID {id} no encontrado");
 
-                return Ok(pabloReyes);
+                return Ok(Juancito);
             }
             catch (Exception ex)
             {
@@ -52,9 +52,9 @@ namespace PerfilSena.API.Controllers
             }
         }
 
-        // POST: api/pabloreyes
+        // POST: api/Juancito
         [HttpPost]
-        public async Task<ActionResult<PabloReyes>> Create([FromForm] string nombre,
+        public async Task<ActionResult<Juancito>> Create([FromForm] string nombre,
                                                              [FromForm] string telefono,
                                                              [FromForm] string direccion,
                                                              IFormFile? imagen)
@@ -64,14 +64,14 @@ namespace PerfilSena.API.Controllers
                 if (string.IsNullOrWhiteSpace(nombre))
                     return BadRequest("El nombre es requerido");
 
-                var pabloReyes = new PabloReyes
+                var Juancito = new Juancito
                 {
                     Nombre = nombre.Trim(),
                     Telefono = telefono?.Trim() ?? string.Empty,
                     Direccion = direccion?.Trim() ?? string.Empty
                 };
 
-                var created = await _service.CrearAsync(pabloReyes, imagen);
+                var created = await _service.CrearAsync(Juancito, imagen);
                 return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
             }
             catch (Exception ex)
@@ -81,7 +81,7 @@ namespace PerfilSena.API.Controllers
             }
         }
 
-        // PUT: api/pabloreyes/5
+        // PUT: api/Juancito/5
         [HttpPut("{id}")]
         public async Task<ActionResult> Update(int id,
                                                [FromForm] string nombre,
@@ -91,7 +91,7 @@ namespace PerfilSena.API.Controllers
         {
             try
             {
-                var pabloReyes = new PabloReyes
+                var Juancito = new Juancito
                 {
                     Id = id,
                     Nombre = nombre.Trim(),
@@ -99,9 +99,9 @@ namespace PerfilSena.API.Controllers
                     Direccion = direccion?.Trim() ?? string.Empty
                 };
 
-                var result = await _service.ActualizarAsync(pabloReyes, imagen);
+                var result = await _service.ActualizarAsync(Juancito, imagen);
                 if (!result)
-                    return NotFound($"PabloReyes con ID {id} no encontrado");
+                    return NotFound($"Juancito con ID {id} no encontrado");
 
                 return NoContent();
             }
@@ -112,7 +112,7 @@ namespace PerfilSena.API.Controllers
             }
         }
 
-        // DELETE: api/pabloreyes/5
+        // DELETE: api/Juancito/5
         [HttpDelete("{id}")]
         public async Task<ActionResult> Delete(int id)
         {
@@ -120,7 +120,7 @@ namespace PerfilSena.API.Controllers
             {
                 var result = await _service.EliminarAsync(id);
                 if (!result)
-                    return NotFound($"PabloReyes con ID {id} no encontrado");
+                    return NotFound($"Juancito con ID {id} no encontrado");
 
                 return NoContent();
             }

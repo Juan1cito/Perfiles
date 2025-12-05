@@ -1,5 +1,5 @@
 ﻿@page "/perfiles"
-@inject IPabloReyesService PabloReyesService
+@inject IJuancitoService JuancitoService
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
 
@@ -113,8 +113,8 @@
              OnPerfilCreado="CargarPerfiles" />
 
 @code {
-    private List<Pabloreyes>? perfiles;
-    private Pabloreyes? perfilSeleccionado;
+    private List<juancito>? perfiles;
+    private juancito? perfilSeleccionado;
     private bool mostrarModal = false;
 
     protected override async Task OnInitializedAsync()
@@ -125,7 +125,7 @@
     private async Task CargarPerfiles()
     {
         Console.WriteLine("🔄 Cargando perfiles...");
-        perfiles = await PabloReyesService.ObtenerTodosAsync();
+        perfiles = await JuancitoService.ObtenerTodosAsync();
         Console.WriteLine($"✅ {perfiles?.Count ?? 0} perfiles cargados");
 
         if (perfiles != null)
@@ -137,7 +137,7 @@
         }
     }
 
-    private void SeleccionarPerfil(Pabloreyes perfil)
+    private void SeleccionarPerfil(juancito perfil)
     {
         perfilSeleccionado = perfil;
         Console.WriteLine($"👤 Perfil seleccionado: {perfil.Nombre}");
@@ -174,7 +174,7 @@
             var confirmado = await JSRuntime.InvokeAsync<bool>("confirm", $"¿Estás seguro de eliminar el perfil de {perfilSeleccionado.Nombre}?");
             if (confirmado)
             {
-                var resultado = await PabloReyesService.EliminarAsync(perfilSeleccionado.Id);
+                var resultado = await JuancitoService.EliminarAsync(perfilSeleccionado.Id);
                 if (resultado)
                 {
                     perfilSeleccionado = null;

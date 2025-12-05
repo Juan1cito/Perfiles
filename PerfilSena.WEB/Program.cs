@@ -13,7 +13,7 @@ builder.Services.AddScoped(sp => new HttpClient
     BaseAddress = new Uri("http://localhost:5134/")  // Cambiar a HTTP y puerto 5134
 });
 
-builder.Services.AddScoped<IPabloReyesService, PabloReyesService>();
+builder.Services.AddScoped<IJuancitoService, JuancitoService>();
 builder.Services.AddScoped<IComentarioService, ComentarioService>();
 
 // Log de configuración

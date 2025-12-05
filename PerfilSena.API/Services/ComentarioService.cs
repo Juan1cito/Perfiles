@@ -15,21 +15,21 @@ namespace PerfilSena.API.Services
             _logger = logger;
         }
 
-        public async Task<List<Comentario>> ObtenerConversacionAsync(int pabloReyesId1, int pabloReyesId2)
+        public async Task<List<Comentario>> ObtenerConversacionAsync(int JuancitoId1, int JuancitoId2)
         {
             try
             {
                 var comentarios = await _context.Comentarios
-                    .Include(c => c.PabloReyesEmisor)
-                    .Include(c => c.PabloReyesReceptor)
+                    .Include(c => c.JuancitoEmisor)
+                    .Include(c => c.JuancitoReceptor)
                     .Where(c =>
-                        (c.PabloReyesEmisorId == pabloReyesId1 && c.PabloReyesReceptorId == pabloReyesId2) ||
-                        (c.PabloReyesEmisorId == pabloReyesId2 && c.PabloReyesReceptorId == pabloReyesId1))
+                        (c.JuancitoEmisorId == JuancitoId1 && c.JuancitoReceptorId == JuancitoId2) ||
+                        (c.JuancitoEmisorId == JuancitoId2 && c.JuancitoReceptorId == JuancitoId1))
                     .OrderBy(c => c.Fecha)
                     .ToListAsync();
 
                 _logger.LogInformation("📊 Conversación: {Count} mensajes entre {Id1} y {Id2}",
-                    comentarios.Count, pabloReyesId1, pabloReyesId2);
+                    comentarios.Count, JuancitoId1, JuancitoId2);
 
                 return comentarios;
             }
@@ -52,14 +52,14 @@ namespace PerfilSena.API.Services
 
                 // Cargar las relaciones
                 await _context.Entry(comentario)
-                    .Reference(c => c.PabloReyesEmisor)
+                    .Reference(c => c.JuancitoEmisor)
                     .LoadAsync();
                 await _context.Entry(comentario)
-                    .Reference(c => c.PabloReyesReceptor)
+                    .Reference(c => c.JuancitoReceptor)
                     .LoadAsync();
 
                 _logger.LogInformation("✅ Comentario guardado: ID={Id}, De={Emisor}, Para={Receptor}",
-                    comentario.Id, comentario.PabloReyesEmisorId, comentario.PabloReyesReceptorId);
+                    comentario.Id, comentario.JuancitoEmisorId, comentario.JuancitoReceptorId);
 
                 return comentario;
             }
@@ -70,12 +70,12 @@ namespace PerfilSena.API.Services
             }
         }
 
-        public async Task<List<Comentario>> ObtenerPorPabloReyesAsync(int pabloReyesId)
+        public async Task<List<Comentario>> ObtenerPorJuancitoAsync(int JuancitoId)
         {
             return await _context.Comentarios
-                .Include(c => c.PabloReyesEmisor)
-                .Include(c => c.PabloReyesReceptor)
-                .Where(c => c.PabloReyesEmisorId == pabloReyesId || c.PabloReyesReceptorId == pabloReyesId)
+                .Include(c => c.JuancitoEmisor)
+                .Include(c => c.JuancitoReceptor)
+                .Where(c => c.JuancitoEmisorId == JuancitoId || c.JuancitoReceptorId == JuancitoId)
                 .OrderByDescending(c => c.Fecha)
                 .ToListAsync();
         }

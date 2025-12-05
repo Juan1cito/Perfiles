@@ -12,10 +12,10 @@ namespace PerfilSena.API.Models
 
         public DateTime Fecha { get; set; } = DateTime.UtcNow;
 
-        public int PabloReyesEmisorId { get; set; }
-        public PabloReyes PabloReyesEmisor { get; set; } = null!;
+        public int JuancitoEmisorId { get; set; }
+        public Juancito JuancitoEmisor { get; set; } = null!;
 
-        public int PabloReyesReceptorId { get; set; }
-        public PabloReyes PabloReyesReceptor { get; set; } = null!;
+        public int JuancitoReceptorId { get; set; }
+        public Juancito JuancitoReceptor { get; set; } = null!;
     }
 }

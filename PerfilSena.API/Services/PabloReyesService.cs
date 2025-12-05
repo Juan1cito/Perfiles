@@ -4,56 +4,56 @@ using PerfilSena.API.Models;
 
 namespace PerfilSena.API.Services
 {
-    public class PabloReyesService : IPabloReyesService
+    public class JuancitoService : IJuancitoService
     {
         private readonly AppDbContext _context;
         private readonly IWebHostEnvironment _env;
-        private readonly ILogger<PabloReyesService> _logger;
+        private readonly ILogger<JuancitoService> _logger;
 
-        public PabloReyesService(AppDbContext context, IWebHostEnvironment env, ILogger<PabloReyesService> logger)
+        public JuancitoService(AppDbContext context, IWebHostEnvironment env, ILogger<JuancitoService> logger)
         {
             _context = context;
             _env = env;
             _logger = logger;
         }
 
-        public async Task<List<PabloReyes>> ObtenerTodosAsync()
+        public async Task<List<Juancito>> ObtenerTodosAsync()
         {
-            return await _context.PabloReyes
+            return await _context.Juancito
                 .OrderByDescending(p => p.FechaCreacion)
                 .ToListAsync();
         }
 
-        public async Task<PabloReyes?> ObtenerPorIdAsync(int id)
+        public async Task<Juancito?> ObtenerPorIdAsync(int id)
         {
-            return await _context.PabloReyes
+            return await _context.Juancito
                 .Include(p => p.ComentariosEnviados)
                 .Include(p => p.ComentariosRecibidos)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
-        public async Task<PabloReyes> CrearAsync(PabloReyes pabloReyes, IFormFile? imagen)
+        public async Task<Juancito> CrearAsync(Juancito Juancito, IFormFile? imagen)
         {
             if (imagen != null && imagen.Length > 0)
             {
-                pabloReyes.Imagen = await GuardarImagenAsync(imagen);
+                Juancito.Imagen = await GuardarImagenAsync(imagen);
             }
 
-            _context.PabloReyes.Add(pabloReyes);
+            _context.Juancito.Add(Juancito);
             await _context.SaveChangesAsync();
 
-            _logger.LogInformation("PabloReyes creado: {Id} - {Nombre}", pabloReyes.Id, pabloReyes.Nombre);
-            return pabloReyes;
+            _logger.LogInformation("Juancito creado: {Id} - {Nombre}", Juancito.Id, Juancito.Nombre);
+            return Juancito;
         }
 
-        public async Task<bool> ActualizarAsync(PabloReyes pabloReyes, IFormFile? imagen)
+        public async Task<bool> ActualizarAsync(Juancito Juancito, IFormFile? imagen)
         {
-            var existente = await _context.PabloReyes.FindAsync(pabloReyes.Id);
+            var existente = await _context.Juancito.FindAsync(Juancito.Id);
             if (existente == null) return false;
 
-            existente.Nombre = pabloReyes.Nombre;
-            existente.Telefono = pabloReyes.Telefono;
-            existente.Direccion = pabloReyes.Direccion;
+            existente.Nombre = Juancito.Nombre;
+            existente.Telefono = Juancito.Telefono;
+            existente.Direccion = Juancito.Direccion;
 
             if (imagen != null && imagen.Length > 0)
             {
@@ -70,22 +70,22 @@ namespace PerfilSena.API.Services
 
         public async Task<bool> EliminarAsync(int id)
         {
-            var pabloReyes = await _context.PabloReyes.FindAsync(id);
-            if (pabloReyes == null) return false;
+            var Juancito = await _context.Juancito.FindAsync(id);
+            if (Juancito == null) return false;
 
-            if (!string.IsNullOrEmpty(pabloReyes.Imagen))
+            if (!string.IsNullOrEmpty(Juancito.Imagen))
             {
-                EliminarImagenFisica(pabloReyes.Imagen);
+                EliminarImagenFisica(Juancito.Imagen);
             }
 
-            _context.PabloReyes.Remove(pabloReyes);
+            _context.Juancito.Remove(Juancito);
             return await _context.SaveChangesAsync() > 0;
         }
 
         private async Task<string> GuardarImagenAsync(IFormFile imagen)
         {
             var extension = Path.GetExtension(imagen.FileName);
-            var fileName = $"pabloreyes_{Guid.NewGuid()}{extension}";
+            var fileName = $"Juancito_{Guid.NewGuid()}{extension}";
             var carpetaImg = Path.Combine(_env.WebRootPath, "img");
 
             if (!Directory.Exists(carpetaImg))

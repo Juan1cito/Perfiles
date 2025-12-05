@@ -1,6 +1,6 @@
 ﻿namespace PerfilSena.WEB.Models
 {
-    public class Pabloreyes
+    public class juancito
     {
         public int Id { get; set; }
         public string Nombre { get; set; } = string.Empty;

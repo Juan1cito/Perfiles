@@ -2,12 +2,12 @@
 
 namespace PerfilSena.API.Services
 {
-    public interface IPabloReyesService
+    public interface IJuancitoService
     {
-        Task<List<PabloReyes>> ObtenerTodosAsync();
-        Task<PabloReyes?> ObtenerPorIdAsync(int id);
-        Task<PabloReyes> CrearAsync(PabloReyes pabloReyes, IFormFile? imagen);
-        Task<bool> ActualizarAsync(PabloReyes pabloReyes, IFormFile? imagen);
+        Task<List<Juancito>> ObtenerTodosAsync();
+        Task<Juancito?> ObtenerPorIdAsync(int id);
+        Task<Juancito> CrearAsync(Juancito Juancito, IFormFile? imagen);
+        Task<bool> ActualizarAsync(Juancito Juancito, IFormFile? imagen);
         Task<bool> EliminarAsync(int id);
     }
 }

@@ -1,5 +1,5 @@
 ﻿@page "/chat/{PerfilId:int}"
-@inject IPabloReyesService PabloReyesService
+@inject IJuancitoService JuancitoService
 @inject IComentarioService ComentarioService
 @inject NavigationManager Navigation
 
@@ -81,7 +81,7 @@
                     {
                         @foreach (var comentario in comentarios)
                         {
-                            <div class="mensaje @(comentario.PabloReyesEmisorId == PerfilId ? "enviado" : "recibido")">
+                            <div class="mensaje @(comentario.JuancitoEmisorId == PerfilId ? "enviado" : "recibido")">
                                 <div class="mensaje-contenido">
                                     <p>@comentario.Contenido</p>
                                     <span class="mensaje-fecha">@comentario.Fecha.ToLocalTime().ToString("HH:mm")</span>
@@ -121,9 +121,9 @@
     [Parameter]
     public int PerfilId { get; set; }
 
-    private Pabloreyes? perfilActual;
-    private List<Pabloreyes>? perfiles;
-    private Pabloreyes? perfilDestino;
+    private juancito? perfilActual;
+    private List<juancito>? perfiles;
+    private juancito? perfilDestino;
     private List<Comentario> comentarios = new();
     private string nuevoMensaje = string.Empty;
     private bool cargandoMensajes = false;
@@ -132,8 +132,8 @@
     protected override async Task OnInitializedAsync()
     {
         Console.WriteLine($"🚀 Iniciando chat para perfil {PerfilId}");
-        perfilActual = await PabloReyesService.ObtenerPorIdAsync(PerfilId);
-        perfiles = await PabloReyesService.ObtenerTodosAsync();
+        perfilActual = await JuancitoService.ObtenerPorIdAsync(PerfilId);
+        perfiles = await JuancitoService.ObtenerTodosAsync();
 
         if (perfilActual == null)
         {
@@ -146,7 +146,7 @@
         }
     }
 
-    private async Task SeleccionarDestino(Pabloreyes perfil)
+    private async Task SeleccionarDestino(juancito perfil)
     {
         Console.WriteLine($"👤 Seleccionado destinatario: {perfil.Nombre}");
         perfilDestino = perfil;
@@ -185,8 +185,8 @@
             var comentario = new Comentario
             {
                 Contenido = nuevoMensaje.Trim(),
-                PabloReyesEmisorId = PerfilId,
-                PabloReyesReceptorId = perfilDestino.Id
+                JuancitoEmisorId = PerfilId,
+                JuancitoReceptorId = perfilDestino.Id
             };
 
             Console.WriteLine($"📤 Enviando mensaje de {PerfilId} a {perfilDestino.Id}: '{comentario.Contenido}'");

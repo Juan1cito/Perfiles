@@ -2,7 +2,7 @@
 
 namespace PerfilSena.API.Models
 {
-    public class PabloReyes
+    public class Juancito
     {
         public int Id { get; set; }
 

@@ -12,8 +12,8 @@ using PerfilSena.API.Data;
 namespace PerfilSena.API.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251122195325_PrimeraMigracion")]
-    partial class PrimeraMigracion
+    [Migration("20251205030515_primera")]
+    partial class primera
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -41,22 +41,22 @@ namespace PerfilSena.API.Migrations
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("PabloReyesEmisorId")
+                    b.Property<int>("JuancitoEmisorId")
                         .HasColumnType("int");
 
-                    b.Property<int>("PabloReyesReceptorId")
+                    b.Property<int>("JuancitoReceptorId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PabloReyesReceptorId");
+                    b.HasIndex("JuancitoReceptorId");
 
-                    b.HasIndex("PabloReyesEmisorId", "PabloReyesReceptorId");
+                    b.HasIndex("JuancitoEmisorId", "JuancitoReceptorId");
 
                     b.ToTable("Comentarios");
                 });
 
-            modelBuilder.Entity("PerfilSena.API.Models.PabloReyes", b =>
+            modelBuilder.Entity("PerfilSena.API.Models.Juancito", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -89,29 +89,29 @@ namespace PerfilSena.API.Migrations
 
                     b.HasIndex("Nombre");
 
-                    b.ToTable("PabloReyes");
+                    b.ToTable("Juancito");
                 });
 
             modelBuilder.Entity("PerfilSena.API.Models.Comentario", b =>
                 {
-                    b.HasOne("PerfilSena.API.Models.PabloReyes", "PabloReyesEmisor")
+                    b.HasOne("PerfilSena.API.Models.Juancito", "JuancitoEmisor")
                         .WithMany("ComentariosEnviados")
-                        .HasForeignKey("PabloReyesEmisorId")
+                        .HasForeignKey("JuancitoEmisorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("PerfilSena.API.Models.PabloReyes", "PabloReyesReceptor")
+                    b.HasOne("PerfilSena.API.Models.Juancito", "JuancitoReceptor")
                         .WithMany("ComentariosRecibidos")
-                        .HasForeignKey("PabloReyesReceptorId")
+                        .HasForeignKey("JuancitoReceptorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("PabloReyesEmisor");
+                    b.Navigation("JuancitoEmisor");
 
-                    b.Navigation("PabloReyesReceptor");
+                    b.Navigation("JuancitoReceptor");
                 });
 
-            modelBuilder.Entity("PerfilSena.API.Models.PabloReyes", b =>
+            modelBuilder.Entity("PerfilSena.API.Models.Juancito", b =>
                 {
                     b.Navigation("ComentariosEnviados");
 
